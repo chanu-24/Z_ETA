@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "ZETA Cinema",
+  "version": "0.2.0",
+  "description": "제타 대화 분위기에 맞춰 화면·효과음·BGM을 연출합니다.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "ZETA Cinema",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://frame.pingpong.ai/v3/index.html*"
+      ],
+      "all_frames": true,
+      "js": [
+        "emotion.js",
+        "bgm.js",
+        "cinema.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "bgm/*.mp3"
+      ],
+      "matches": [
+        "https://frame.pingpong.ai/*"
+      ]
+    }
+  ]
+}
